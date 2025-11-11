@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Navegador de Plataformas",
+  "version": "1.0",
+  "description": "Extensión para navegar entre menú principal, HCM y GCA",
+   "icons":{
+    "128": "gca.png"
+  },
+  "permissions": [
+    "scripting",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "http://localhost:7001/*",
+    "https://egoi.fa.us2.oraclecloud.com/*",
+    "https://egoi.login.us2.oraclecloud.com/*",
+    "https://gca.paquetexpress.com.mx/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:7001/*",
+        "https://egoi.fa.us2.oraclecloud.com/*",
+        "https://egoi.login.us2.oraclecloud.com/*",
+        "https://gca.paquetexpress.com.mx/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
